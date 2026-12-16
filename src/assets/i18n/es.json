@@ -172,6 +172,7 @@
             "notes": "notas",
             "Notes": "Notas",
             "options": "opciones",
+            "Origin": "Origen",
             "payment method": "método de pago",
             "Payment Method": "Método de Pago",
             "payments": "pagos",
@@ -380,7 +381,8 @@
             "damagedGrain": "Grano Dañado",
             "price": "Precio",
             "Discount Info" : "Descuentos",
-            "Corpus Christi Inspection": "Inspeccion de Corpus Christi"
+            "Corpus Christi Inspection": "Inspeccion de Corpus Christi",
+            "Infested": "Infestado"
         },
         "table": {
             "Type": "Tipo",
@@ -424,7 +426,9 @@
             "Storage": "Almacenamiento",
             "Attachments": "Archivos Adjuntos",
             "Ticket Photos": "Fotos de Boleta",
-            "Lot #": "Lote #"
+            "Lot #": "Lote #",
+            "Original Ticket": "Boleta Original",
+            "Driver": "Chofer"
         },
         "report": {
             "Ticket Report": "Reporte de Boletas",

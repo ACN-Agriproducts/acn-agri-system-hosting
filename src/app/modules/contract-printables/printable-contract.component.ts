@@ -26,7 +26,7 @@ export class PrintableContractComponent implements OnInit {
   public version$: BehaviorSubject<string> = new BehaviorSubject<string>(null);
   public template$: Observable<TemplateRef<any>> = this.version$.pipe(
     filter(() => !!this.versionTemplates),
-    map(version => this.versionTemplates.find(template => template.typeTemplate === (version ?? this.contract.type))?.templateRef)
+    map(version => this.versionTemplates.find(template => template.typeTemplate === ((version === 'export' ? 'sales' : version) ?? this.contract.type))?.templateRef)
   );
   
   public settings: ContractSettings;
