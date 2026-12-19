@@ -154,7 +154,7 @@
           </mat-form-field>
           <mat-checkbox #includeWeights class="card-checkbox">Include Weight Fields</mat-checkbox>
         </mat-card>
-        <mat-card class="transport-card">
+        <!-- <mat-card class="transport-card">
           <h3>Transport</h3>
           <mat-form-field appearance="fill">
             <mat-label>{{t('transport')}}</mat-label>
@@ -185,7 +185,7 @@
               <mat-option value="hopper">Hopper</mat-option>
             </mat-select>
           </mat-form-field>
-        </mat-card>
+        </mat-card> -->
       </div>
 
       <app-printable-load-order [order]="order" class="A5" [includeWeights]="includeWeights.checked"></app-printable-load-order>
