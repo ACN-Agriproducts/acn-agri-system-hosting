@@ -11,6 +11,7 @@ import { LoadOrder } from '@shared/classes/load-orders.model';
 })
 export class PrintableLoadOrderComponent implements OnInit {
   @Input() order: LoadOrder;
+  @Input() includeWeights: boolean;
 
   public companyDoc$: Promise<Company>;
   public logoUrl: string;

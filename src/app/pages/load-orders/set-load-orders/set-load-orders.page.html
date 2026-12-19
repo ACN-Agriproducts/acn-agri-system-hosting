@@ -152,39 +152,7 @@
               <mat-option value="SAMPLE">SAMPLE GRADE</mat-option>
             </mat-select>
           </mat-form-field>
-          <mat-checkbox #includeWeights class="card-checkbox">Include Weight Info.</mat-checkbox>
-          <div *ngIf="includeWeights.checked">
-            <div class="subsection">
-              <h4>Loading</h4>
-              <mat-form-field appearance="fill">
-                <mat-label>Gross</mat-label>
-                <input matInput type="number" [(ngModel)]="order.loadingGross" (ngModelChange)="updateNet()">
-              </mat-form-field>
-              <mat-form-field appearance="fill">
-                <mat-label>Tare</mat-label>
-                <input matInput type="number" [(ngModel)]="order.loadingTare" (ngModelChange)="updateNet()">
-              </mat-form-field>
-              <mat-form-field appearance="fill">
-                <mat-label>Net</mat-label>
-                <input matInput type="number" [(ngModel)]="loadingNet">
-              </mat-form-field>
-            </div>
-            <div class="subsection">
-              <h4>Unloading</h4>
-              <mat-form-field appearance="fill">
-                <mat-label>Gross</mat-label>
-                <input matInput type="number" [(ngModel)]="order.unloadingGross" (ngModelChange)="updateNet()">
-              </mat-form-field>
-              <mat-form-field appearance="fill">
-                <mat-label>Tare</mat-label>
-                <input matInput type="number" [(ngModel)]="order.unloadingTare" (ngModelChange)="updateNet()">
-              </mat-form-field>
-              <mat-form-field appearance="fill">
-                <mat-label>Net</mat-label>
-                <input matInput type="number" [(ngModel)]="unloadingNet">
-              </mat-form-field>
-            </div>
-          </div>
+          <mat-checkbox #includeWeights class="card-checkbox">Include Weight Fields</mat-checkbox>
         </mat-card>
         <mat-card class="transport-card">
           <h3>Transport</h3>
@@ -220,7 +188,7 @@
         </mat-card>
       </div>
 
-      <app-printable-load-order [order]="order" class="A5"></app-printable-load-order>
+      <app-printable-load-order [order]="order" class="A5" [includeWeights]="includeWeights.checked"></app-printable-load-order>
     </div>
   </ion-content>
 </ng-container>
