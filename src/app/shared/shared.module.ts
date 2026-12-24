@@ -32,6 +32,7 @@ import { DocumentUploadDialogComponent } from './components/document-upload-dial
 import { TemplateRefModule } from './template-ref';
 import { UnitSelectComponent } from './components/unit-select/unit-select.component';
 import { NewNoteComponent } from './components/new-note/new-note/new-note.component';
+import { MatDialogModule } from '@angular/material/dialog';
 import { PrintablePipesModule } from './pipes/printable-pipes/printable-pipes.pipe';
 
 @NgModule({
@@ -41,7 +42,8 @@ import { PrintablePipesModule } from './pipes/printable-pipes/printable-pipes.pi
     IonicModule,
     CoreModule,
     NgxDropzoneModule,
-    NgxPrintModule
+    NgxPrintModule,
+    MatDialogModule
   ],
   exports: [
     ToolbarComponent,

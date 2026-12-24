@@ -1,0 +1,145 @@
+
+:host * {
+    box-sizing: border-box;
+}
+
+:has(>.subsection) {
+    display: flex;
+    gap: 12px;
+}
+
+.layout--set-order {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    margin: 12px;
+    gap: 12px;
+}
+
+.card-row {
+    display: flex;
+    gap: 12px;
+}
+
+.order-form {
+    flex: 1 1 578px;
+    max-width: 1028px;
+
+    > :not(:last-child) {
+        margin-bottom: 12px;
+    }
+}
+
+.init-orders-section {
+    display: flex;
+    gap: 12px;
+    font-size: 1rem;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.order-count-incrementer {
+    display: flex;
+    align-items: center;
+    padding-bottom: 1.34375em;
+
+    .button {
+        background-color: white;
+        color: green;
+        outline: 1px solid lightgrey;
+        z-index: 1;
+        height: 58px;
+    }
+}
+
+.square-button {
+    border-radius: 2px;
+}
+
+::ng-deep {
+    .order-count-incrementer .mat-form-field-wrapper {
+        padding: 0;
+    }
+
+    .init-orders-section .mat-form-field-outline {
+        background-color: white;
+    }
+}
+
+.card-checkbox {
+    margin: 8px;
+    width: 100%;
+    text-align: left;
+}
+
+.transport-select-card {
+    .table {
+        max-height: 25vh;
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(4, auto);
+        }
+    }
+}
+
+.preview-container {
+    max-width: min-content;
+    zoom: 90%;
+
+    app-printable-load-order {
+        zoom:  85%;
+        height: min-content;
+        margin-bottom: 12px;
+    }
+
+    .sticky-wrapper {
+        position: sticky;
+        top: 20px;
+    }
+}
+
+.current-transport-card {
+    .field-row {
+        display: flex;
+        gap: 8px;
+    }
+}
+
+.table {
+    display: flex;
+    flex-direction: column;
+
+    mat-card.header {
+        background-color: var(--ion-color-primary-light);
+        color: var(--ion-color-primary);
+        font-weight: bold;
+        font-size: 1.1em;
+        padding: 15px;
+        margin-bottom: 10px;
+    }
+
+    mat-card.body {
+        border-radius: unset;
+        overflow-y: scroll;
+
+        > :nth-child(odd) {
+            background-color: var(--ion-color-light);
+        }
+        > :nth-child(1) {
+            border-radius: 4px 4px 0 0;
+        }
+        > :last-child {
+            border-radius: 0 0 4px 4px;
+        }
+    }
+}
