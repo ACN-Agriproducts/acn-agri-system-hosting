@@ -61,37 +61,47 @@
       <th scope="row" rowspan="2">Plates:</th>
       <th scope="row">Truck:</th>
       <td>{{ order.carPlates }}</td>
-      <th scope="row" colspan="2">Loading:</th>
-      <th scope="row" colspan="2">Unloading:</th>
+      <ng-container *ngIf="includeWeights">
+        <th scope="row" colspan="2">Loading:</th>
+        <th scope="row" colspan="2">Unloading:</th>
+      </ng-container>
     </tr>
     <tr>
       <th scope="row">Trailer:</th>
       <td>{{ order.plates }}</td>
-      <th scope="row">Gross:</th>
-      <td>{{ order.loadingGross | number }}</td>
-      <th scope="row">Gross:</th>
-      <td>{{ order.unloadingGross | number }}</td>
+      <ng-container *ngIf="includeWeights">
+        <th scope="row">Gross:</th>
+        <td>{{ order.loadingGross | number }}</td>
+        <th scope="row">Gross:</th>
+        <td>{{ order.unloadingGross | number }}</td>
+      </ng-container>
     </tr>
     <tr>
       <th scope="row" colspan="2">Unit Type:</th>
       <td>{{ order.unitType }}</td>
-      <th scope="row">Tare:</th>
-      <td>{{ order.loadingTare | number }}</td>
-      <th scope="row">Tare:</th>
-      <td>{{ order.unloadingTare | number }}</td>
+      <ng-container *ngIf="includeWeights">
+        <th scope="row">Tare:</th>
+        <td>{{ order.loadingTare | number }}</td>
+        <th scope="row">Tare:</th>
+        <td>{{ order.unloadingTare | number }}</td>
+      </ng-container>
     </tr>
     <tr>
       <td colspan="3" class="whitespace-cell"></td>
-      <th scope="row">Net:</th>
-      <td>{{ order.loadingGross - order.loadingTare | number }}</td>
-      <th scope="row">Net:</th>
-      <td>{{ order.unloadingGross - order.unloadingTare | number }}</td>
+      <ng-container *ngIf="includeWeights">
+        <th scope="row">Net:</th>
+        <td>{{ order.loadingGross - order.loadingTare | number }}</td>
+        <th scope="row">Net:</th>
+        <td>{{ order.unloadingGross - order.unloadingTare | number }}</td>
+      </ng-container>
     </tr>
-    <tr>
-      <td colspan="3" class="whitespace-cell"></td>
-      <th scope="row">Loss:</th>
-      <td colspan="3">{{ (order.loadingGross - order.loadingTare) - (order.unloadingGross - order.unloadingTare) | number }}</td>
-    </tr>
+    <ng-container *ngIf="includeWeights">
+      <tr>
+        <td colspan="3" class="whitespace-cell"></td>
+        <th scope="row">Loss:</th>
+        <td colspan="3">{{ (order.loadingGross - order.loadingTare) - (order.unloadingGross - order.unloadingTare) | number }}</td>
+      </tr>
+    </ng-container>
 
     <!-- ----------------------------------------------------------- -->
 

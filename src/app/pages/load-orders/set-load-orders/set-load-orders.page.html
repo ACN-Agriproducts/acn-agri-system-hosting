@@ -4,7 +4,7 @@
     <app-header-toolbar [titulo]="'Set Load Orders'"></app-header-toolbar>
   </ion-header>
   
-  <ion-content>
+  <ion-content class="bottom-space">
     <div class="layout--set-order">
       <div class="order-form">
         <div class="init-orders-section">
@@ -20,14 +20,14 @@
             </mat-select>
           </mat-form-field>
           <div class="order-count-incrementer">
-            <button mat-icon-button class="square-button" (click)="changeOrderCount(-1)">
+            <button mat-icon-button class="button square-button" (click)="changeOrderCount(-1)">
               <mat-icon>remove</mat-icon>
             </button>
             <mat-form-field appearance="outline">
               <mat-label>Amount</mat-label>
               <input matInput type="number" [(ngModel)]="orderCount">
             </mat-form-field>
-            <button mat-icon-button class="square-button" (click)="changeOrderCount(1)">
+            <button mat-icon-button class="button square-button" (click)="changeOrderCount(1)">
               <mat-icon>add</mat-icon>
             </button>
           </div>
@@ -136,87 +136,75 @@
           </div>
         </mat-card>
         <mat-card class="product-weight-card">
-          <h3>Product<span *ngIf="false"> & Weight</span></h3>
-          <div class="form-field-row">
-            <mat-form-field appearance="fill">
-              <mat-label>Commodity</mat-label>
-              <mat-select [(ngModel)]="order.productName">
-                <mat-option *ngFor="let product of productsList" [value]="product">{{ product }}</mat-option>
-              </mat-select>
-            </mat-form-field>
-            <mat-form-field appearance="fill">
-              <mat-label>Grade</mat-label>
-              <mat-select [(ngModel)]="order.productGrade">
-                <mat-option [value]="2">U.S. GRADE 2 OR BETTER</mat-option>
-                <mat-option [value]="3">GRADE 3</mat-option>
-                <mat-option [value]="4">GRADE 4</mat-option>
-                <mat-option value="SAMPLE">SAMPLE GRADE</mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
-          <ng-container *ngIf="false">
-            <mat-checkbox #includeWeights class="card-checkbox">Include Weight Info.</mat-checkbox>
-            <div *ngIf="includeWeights.checked">
-              <div class="subsection">
-                <h4>Loading</h4>
-                <mat-form-field appearance="fill">
-                  <mat-label>Gross</mat-label>
-                  <input matInput type="number" [(ngModel)]="order.loadingGross" (ngModelChange)="updateNet()">
-                </mat-form-field>
-                <mat-form-field appearance="fill">
-                  <mat-label>Tare</mat-label>
-                  <input matInput type="number" [(ngModel)]="order.loadingTare" (ngModelChange)="updateNet()">
-                </mat-form-field>
-                <mat-form-field appearance="fill">
-                  <mat-label>Net</mat-label>
-                  <input matInput type="number" [(ngModel)]="loadingNet">
-                </mat-form-field>
-              </div>
-              <div class="subsection">
-                <h4>Unloading</h4>
-                <mat-form-field appearance="fill">
-                  <mat-label>Gross</mat-label>
-                  <input matInput type="number" [(ngModel)]="order.unloadingGross" (ngModelChange)="updateNet()">
-                </mat-form-field>
-                <mat-form-field appearance="fill">
-                  <mat-label>Tare</mat-label>
-                  <input matInput type="number" [(ngModel)]="order.unloadingTare" (ngModelChange)="updateNet()">
-                </mat-form-field>
-                <mat-form-field appearance="fill">
-                  <mat-label>Net</mat-label>
-                  <input matInput type="number" [(ngModel)]="unloadingNet">
-                </mat-form-field>
-              </div>
-            </div>
-          </ng-container>
+          <h3>Product<span *ngIf="includeWeights.checked"> & Weight</span></h3>
+          <mat-form-field appearance="fill">
+            <mat-label>Commodity</mat-label>
+            <mat-select [(ngModel)]="order.productName">
+              <mat-option *ngFor="let product of productsList" [value]="product">{{ product }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Grade</mat-label>
+            <mat-select [(ngModel)]="order.productGrade">
+              <mat-option [value]="2">U.S. GRADE 2 OR BETTER</mat-option>
+              <mat-option [value]="3">GRADE 3</mat-option>
+              <mat-option [value]="4">GRADE 4</mat-option>
+              <mat-option value="SAMPLE">SAMPLE GRADE</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-checkbox #includeWeights class="card-checkbox">Include Weight Fields</mat-checkbox>
         </mat-card>
-        <mat-card class="transport-card">
-          <h3>Transport</h3>
-          <div class="form-field-row">
-            <mat-form-field appearance="fill">
-              <mat-label>{{t('transport')}}</mat-label>
-              <input matInput type="text" [matAutocomplete]="transportAuto" [formControl]="transportControl" (ngModelChange)="transportChange()">
-              <mat-autocomplete #transportAuto="matAutocomplete" autoActiveFirstOption>
-                <mat-option *ngFor="let contact of filteredTransportList | async; trackBy: itemName" [value]="contact.name">
-                  {{ contact?.name }}
-                </mat-option>
-              </mat-autocomplete>
-            </mat-form-field>
+        <mat-card class="transport-select-card">
+          <h3>Transports</h3>          
+          <mat-form-field appearance="fill">
+            <mat-label>{{t('transport')}}</mat-label>
+            <input matInput type="text" [matAutocomplete]="transportAuto" [formControl]="transportControl" (ngModelChange)="transportChange()">
+            <mat-autocomplete #transportAuto="matAutocomplete" autoActiveFirstOption>
+              <mat-option *ngFor="let contact of filteredTransportList | async; trackBy: itemName" [value]="contact.name">
+                {{ contact?.name }}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+          <div class="table scrollable">
+            <mat-card class="header">
+              <div class="row">
+                <div>first</div>
+                <div>first</div>
+                <div>first</div>
+                <div>first</div>
+              </div>
+            </mat-card>
+            <mat-card class="body">
+              <div class="row" *ngFor="let item of [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]">
+                <div>first</div>
+                <div>first</div>
+                <div>first</div>
+                <div>first</div>
+              </div>
+            </mat-card>
+          </div>
+        </mat-card>
+      </div>
+      <div class="preview-container">
+        <div class="sticky-wrapper">
+          <app-printable-load-order [order]="order" class="A5" [includeWeights]="includeWeights.checked"></app-printable-load-order>
+          <mat-card class="current-transport-card">
+            <h3>Current Load Order Transport</h3>
             <mat-form-field appearance="fill">
               <mat-label>{{t('driver')}}</mat-label>
               <input matInput type="text" [(ngModel)]="order.driver">
             </mat-form-field>
-          </div>
-          <div class="form-field-row">
-            <mat-form-field appearance="fill" class="truck-plates">
-              <mat-label>{{t('truck plates')}}</mat-label>
-              <input matInput type="text" [(ngModel)]="order.carPlates">
-            </mat-form-field>
-            <mat-form-field appearance="fill" class="box-plates">
-              <mat-label>{{t('box plates')}}</mat-label>
-              <input matInput type="text" [(ngModel)]="order.plates">
-            </mat-form-field>
-            <mat-form-field appearance="fill" class="unit-type">
+            <div class="field-row">
+              <mat-form-field appearance="fill">
+                <mat-label>{{t('truck plates')}}</mat-label>
+                <input matInput type="text" [(ngModel)]="order.carPlates">
+              </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>{{t('box plates')}}</mat-label>
+                <input matInput type="text" [(ngModel)]="order.plates">
+              </mat-form-field>
+            </div>
+            <mat-form-field appearance="fill">
               <mat-label>Unit Type</mat-label>
               <mat-select [(ngModel)]="order.unitType">
                 <mat-option value="single">Single</mat-option>
@@ -224,11 +212,9 @@
                 <mat-option value="hopper">Hopper</mat-option>
               </mat-select>
             </mat-form-field>
-          </div>
-        </mat-card>
+          </mat-card>
+        </div>
       </div>
-
-      <app-printable-load-order [order]="order" class="A5"></app-printable-load-order>
     </div>
   </ion-content>
 </ng-container>

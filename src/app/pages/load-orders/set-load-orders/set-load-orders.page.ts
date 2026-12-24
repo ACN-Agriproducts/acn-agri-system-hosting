@@ -37,8 +37,6 @@ export class SetLoadOrdersPage implements OnInit {
   public currentCompanyName: string;
   public transportControl = new FormControl('');
   public filteredTransportList: Observable<CompanyContact[]>;
-  public loadingNet: number;
-  public unloadingNet: number;
   public orderCount: number = 1;
 
   constructor(
@@ -147,11 +145,6 @@ export class SetLoadOrdersPage implements OnInit {
     }
 
     this.transportControl.updateValueAndValidity({ onlySelf: false, emitEvent: true });
-  }
-
-  updateNet() {
-    this.loadingNet = this.order.loadingGross - this.order.loadingTare;
-    this.unloadingNet = this.order.unloadingGross - this.order.unloadingTare;
   }
 
   assignPartyData() {

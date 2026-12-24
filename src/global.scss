@@ -217,3 +217,7 @@ ion-content {
 :root {
   --lightlightgrey: rgb(230, 230, 230);
 }
+
+ion-content.bottom-space {
+  --padding-bottom: 48px;
+}
